@@ -115,6 +115,17 @@
   }
   .btn-primary:hover{background:linear-gradient(135deg,#5caeff,#3a8cec)}
   .btn-sm{padding:7px 12px;font-size:13px}
+  .lang-switch{
+    display:flex;gap:2px;padding:2px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(108,160,240,.06);
+  }
+  .lang-btn{
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+    padding:5px 8px;border-radius:7px;border:0;background:transparent;
+    color:var(--muted);cursor:pointer;
+  }
+  .lang-btn:hover{color:var(--text)}
+  .lang-btn.is-active{background:rgba(77,163,255,.20);color:var(--accent-2)}
   .icon-btn{
     width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
     border:1px solid var(--line);background:rgba(108,160,240,.06);
@@ -352,17 +363,21 @@
       <span class="badge">Public Beta</span>
     </a>
     <nav class="nav-links">
-      <a href="#features">功能</a>
-      <a href="#why">为什么选它</a>
-      <a href="#start">快速开始</a>
-      <a href="#tech">技术说明</a>
-      <a href="#faq">常见问题</a>
-      <a href="#roadmap">路线图</a>
+      <a href="#features" data-i18n="nav.features">功能</a>
+      <a href="#why" data-i18n="nav.why">为什么选它</a>
+      <a href="#start" data-i18n="nav.start">快速开始</a>
+      <a href="#tech" data-i18n="nav.tech">技术说明</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      <a href="#roadmap" data-i18n="nav.road">路线图</a>
     </nav>
     <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="zh">ZH</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">◐</button>
       <a class="btn btn-sm" href="https://github.com/a740022938/freedl" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-sm btn-primary" href="#start">下载</a>
+      <a class="btn btn-sm btn-primary" href="#start" data-i18n="nav.download">下载</a>
     </div>
   </div>
 </header>
@@ -375,22 +390,22 @@
       <div>
         <div class="kicker">Open Source · Free · Public Beta</div>
         <h1><span class="grad">FreeDL</span></h1>
-        <p style="font-size:clamp(19px,2.4vw,26px);font-weight:600;margin:0 0 4px;letter-spacing:-.01em">免费开源的下载器</p>
-        <p class="hero-lead">
+        <p style="font-size:clamp(19px,2.4vw,26px);font-weight:600;margin:0 0 4px;letter-spacing:-.01em" data-i18n="hero.title">免费开源的下载器</p>
+        <p class="hero-lead" data-i18n-html="hero.lead">
           基于 <strong>yt-dlp + ffmpeg</strong> 内核，界面与功能自行搭建。
           无需激活码，不联网验证。当前处于公开测试阶段。
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/a740022938/freedl/releases/download/v1.0.5/FreeDL-Setup-1.0.5.exe">⬇ 下载安装包</a>
-          <a class="btn" href="https://github.com/a740022938/freedl" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a class="btn" href="#features">查看功能 →</a>
+          <a class="btn btn-primary" href="https://github.com/a740022938/freedl/releases/download/v1.0.5/FreeDL-Setup-1.0.5.exe" data-i18n="hero.cta.download">⬇ 下载安装包</a>
+          <a class="btn" href="https://github.com/a740022938/freedl" target="_blank" rel="noopener" data-i18n="hero.cta.repo">GitHub 仓库</a>
+          <a class="btn" href="#features" data-i18n="hero.cta.more">查看功能 →</a>
         </div>
 
         <div class="proof">
-          <div><span>内核</span><strong>yt-dlp 2026.12.06</strong></div>
-          <div><span>许可证</span><strong>MIT</strong></div>
-          <div><span>版本</span><strong>v1.0.5 · Beta</strong></div>
+          <div><span data-i18n="hero.proof.kernel">内核</span><strong>yt-dlp 2026.12.06</strong></div>
+          <div><span data-i18n="hero.proof.license">许可证</span><strong>MIT</strong></div>
+          <div><span data-i18n="hero.proof.version">版本</span><strong>v1.0.5 · Beta</strong></div>
         </div>
       </div>
 
@@ -405,12 +420,12 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="strip">
-        <div><span>发布阶段</span><strong class="g">Public Beta</strong></div>
-        <div><span>当前版本</span><strong>v1.0.5</strong></div>
-        <div><span>安装方式</span><strong>Windows 安装包</strong></div>
-        <div><span>数据</span><strong>全部保存在本地</strong></div>
+        <div><span data-i18n="status.stage">发布阶段</span><strong class="g">Public Beta</strong></div>
+        <div><span data-i18n="status.version">当前版本</span><strong>v1.0.5</strong></div>
+        <div><span data-i18n="status.install">安装方式</span><strong data-i18n="status.install.value">Windows 安装包</strong></div>
+        <div><span data-i18n="status.data">数据</span><strong data-i18n="status.data.value">全部保存在本地</strong></div>
       </div>
-      <p style="font-size:12.8px;color:var(--muted-2);margin:12px 2px 0;line-height:1.7">
+      <p style="font-size:12.8px;color:var(--muted-2);margin:12px 2px 0;line-height:1.7" data-i18n-html="status.beta.note">
         标注 Public Beta，是因为仍在持续收集反馈、打磨细节。功能可以日常使用，但暂不宣称已经定型。
       </p>
     </div>
@@ -421,30 +436,30 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Capabilities</div>
-        <h2 class="sec">把命令行工具缺的那一层补上</h2>
-        <p class="sub">yt-dlp 负责解析与下载，FreeDL 负责调度、界面与那些需要反复调参数的细节。</p>
+        <h2 class="sec" data-i18n="cap.title">把命令行工具缺的那一层补上</h2>
+        <p class="sub" data-i18n="cap.sub">yt-dlp 负责解析与下载，FreeDL 负责调度、界面与那些需要反复调参数的细节。</p>
       </div>
 
       <div class="cards">
         <div class="card">
           <span class="num">01</span>
-          <h3>批量队列 + 并发</h3>
-          <p>一次粘贴多个链接，默认 2 个并发（可调 1–8）。关闭网页不影响后台任务。</p>
+          <h3 data-i18n="cap.1.t">批量队列 + 并发</h3>
+          <p data-i18n="cap.1.d">一次粘贴多个链接，默认 2 个并发（可调 1–8）。关闭网页不影响后台任务。</p>
         </div>
         <div class="card">
           <span class="num">02</span>
-          <h3>智能线程</h3>
-          <p>先测当前线路带宽，再参考该站点的历史下载记录估计线程数，也可以手动调整。</p>
+          <h3 data-i18n="cap.2.t">智能线程</h3>
+          <p data-i18n="cap.2.d">先测当前线路带宽，再参考该站点的历史下载记录估计线程数，也可以手动调整。</p>
         </div>
         <div class="card">
           <span class="num">03</span>
-          <h3>视频与音轨合并</h3>
-          <p>视频流、音轨分别下载后合并为 MP4。条件允许时优先 H.264 / AAC，提高播放兼容性。</p>
+          <h3 data-i18n="cap.3.t">视频与音轨合并</h3>
+          <p data-i18n="cap.3.d">视频流、音轨分别下载后合并为 MP4。条件允许时优先 H.264 / AAC，提高播放兼容性。</p>
         </div>
         <div class="card">
           <span class="num">04</span>
-          <h3>浏览器接管（可选）</h3>
-          <p>Edge / Chrome 扩展，可在右键菜单把链接交给 FreeDL，或按需接管浏览器下载。</p>
+          <h3 data-i18n="cap.4.t">浏览器接管（可选）</h3>
+          <p data-i18n="cap.4.d">Edge / Chrome 扩展，可在右键菜单把链接交给 FreeDL，或按需接管浏览器下载。</p>
         </div>
       </div>
     </div>
@@ -455,25 +470,25 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Feature list</div>
-        <h2 class="sec">功能清单</h2>
-        <p class="sub">以下为当前版本已实现的能力，具体表现取决于目标站点。</p>
+        <h2 class="sec" data-i18n="feat.title">功能清单</h2>
+        <p class="sub" data-i18n="feat.sub">以下为当前版本已实现的能力，具体表现取决于目标站点。</p>
       </div>
 
       <div class="feat-grid">
-        <div class="feat"><span class="tick">✓</span><div><b>多线程分片</b><span>视频流默认 8 分片并发（可调 1–16）；直链文件支持 8 连接并发下载</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>自动识别类型</b><span>视频 / 音频 / 普通文件，混合链接可一次粘贴，无需先分类</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>仅音频</b><span>MP3 / M4A / FLAC / WAV / OPUS</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>字幕嵌入</b><span>支持下载并嵌入字幕，语言可选</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>封面 + 元数据</b><span>可写入文件，部分播放器可显示封面</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>整个播放列表</b><span>按序号命名，自动建子文件夹</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>Cookie 登录</b><span>可调用浏览器已登录的 Cookie，用于需要登录的内容</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>代理 / 限速</b><span>支持 http/socks5 代理，可选国内直连、国外走代理</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>断点续传</b><span>中断后重新运行即可继续</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>完成后动作</b><span>Windows 通知；可选全部完成后关机 / 睡眠</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>解析预览</b><span>下载前查看标题、时长、UP 主、可用清晰度</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>历史记录</b><span>保留最近 300 条，可打开所在文件夹</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>找模型页</b><span>可搜索 HuggingFace / ModelScope 模型仓库，按量化档筛选，GGUF 分片合并</span></div></div>
-        <div class="feat"><span class="tick">✓</span><div><b>升级内核</b><span>界面右上角按钮比对最新版，自动下载并替换 yt-dlp.exe</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.1.t">多线程分片</b><span data-i18n="feat.1.d">视频流默认 8 分片并发（可调 1–16）；直链文件支持 8 连接并发下载</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.2.t">自动识别类型</b><span data-i18n="feat.2.d">视频 / 音频 / 普通文件，混合链接可一次粘贴，无需先分类</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.3.t">仅音频</b><span data-i18n="feat.3.d">MP3 / M4A / FLAC / WAV / OPUS</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.4.t">字幕嵌入</b><span data-i18n="feat.4.d">支持下载并嵌入字幕，语言可选</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.5.t">封面 + 元数据</b><span data-i18n="feat.5.d">可写入文件，部分播放器可显示封面</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.6.t">整个播放列表</b><span data-i18n="feat.6.d">按序号命名，自动建子文件夹</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.7.t">Cookie 登录</b><span data-i18n="feat.7.d">可调用浏览器已登录的 Cookie，用于需要登录的内容</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.8.t">代理 / 限速</b><span data-i18n="feat.8.d">支持 http/socks5 代理，可选国内直连、国外走代理</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.9.t">断点续传</b><span data-i18n="feat.9.d">中断后重新运行即可继续</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.10.t">完成后动作</b><span data-i18n="feat.10.d">Windows 通知；可选全部完成后关机 / 睡眠</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.11.t">解析预览</b><span data-i18n="feat.11.d">下载前查看标题、时长、UP 主、可用清晰度</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.12.t">历史记录</b><span data-i18n="feat.12.d">保留最近 300 条，可打开所在文件夹</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.13.t">找模型页</b><span data-i18n="feat.13.d">可搜索 HuggingFace / ModelScope 模型仓库，按量化档筛选，GGUF 分片合并</span></div></div>
+        <div class="feat"><span class="tick">✓</span><div><b data-i18n="feat.14.t">升级内核</b><span data-i18n="feat.14.d">界面右上角按钮比对最新版，自动下载并替换 yt-dlp.exe</span></div></div>
       </div>
     </div>
   </section>
@@ -483,18 +498,18 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Why FreeDL</div>
-        <h2 class="sec">FreeDL 想解决什么</h2>
+        <h2 class="sec" data-i18n="why.title">FreeDL 想解决什么</h2>
       </div>
       <div class="compare">
         <div class="qa">
-          <h3><em>Q1</em>直接用 yt-dlp 命令行不行吗？</h3>
-          <p>可以。yt-dlp 本身功能很强，字幕、Cookie、断点续传它都支持。但这些能力大多要查文档、拼参数。
+          <h3 data-i18n-html="why.q1.t"><em>Q1</em>直接用 yt-dlp 命令行不行吗？</h3>
+          <p data-i18n="why.q1.p">可以。yt-dlp 本身功能很强，字幕、Cookie、断点续传它都支持。但这些能力大多要查文档、拼参数。
           FreeDL 把这些做成了图形界面和默认配置——省去记忆参数和手写命令，同时补上命令行工具没有的东西：
           任务队列、并发调度、类型自动识别、浏览器接管。</p>
         </div>
         <div class="qa">
-          <h3><em>Q2</em>它靠什么维持？</h3>
-          <p>不收费、不要激活码、不联网验证。代码开源可查，全部本地运行。
+          <h3 data-i18n-html="why.q2.t"><em>Q2</em>它靠什么维持？</h3>
+          <p data-i18n="why.q2.p">不收费、不要激活码、不联网验证。代码开源可查，全部本地运行。
           下载记录与设置只存在本机的 SQLite 文件里，没有服务器，也没有账号体系。</p>
         </div>
       </div>
@@ -506,25 +521,25 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Quick start</div>
-        <h2 class="sec">三步开始用</h2>
+        <h2 class="sec" data-i18n="start.title">三步开始用</h2>
       </div>
 
       <div class="steps">
         <div class="step">
-          <h3>下载安装包</h3>
-          <p>从 GitHub Releases 取 <code style="font-family:var(--mono);font-size:12.4px">FreeDL-Setup-1.0.5.exe</code>（约 55 MB）。</p>
+          <h3 data-i18n="start.1.t">下载安装包</h3>
+          <p data-i18n-html="start.1.d">从 GitHub Releases 取 <code style="font-family:var(--mono);font-size:12.4px">FreeDL-Setup-1.0.5.exe</code>（约 55 MB）。</p>
         </div>
         <div class="step">
-          <h3>安装</h3>
-          <p>一路「下一步」，装完桌面出现图标。装在用户目录下，不需要管理员权限。</p>
+          <h3 data-i18n="start.2.t">安装</h3>
+          <p data-i18n="start.2.d">一路「下一步」，装完桌面出现图标。装在用户目录下，不需要管理员权限。</p>
         </div>
         <div class="step">
-          <h3>使用</h3>
-          <p>点图标打开本地网页 → 粘贴链接 → 选清晰度 → 开始下载。</p>
+          <h3 data-i18n="start.3.t">使用</h3>
+          <p data-i18n="start.3.d">点图标打开本地网页 → 粘贴链接 → 选清晰度 → 开始下载。</p>
         </div>
       </div>
 
-      <div class="note">
+      <div class="note" data-i18n-html="start.note">
         <b>首次运行若弹「Windows 已保护你的电脑」</b>，点「更多信息 → 仍要运行」——这是未购买代码签名证书的正常现象，安装一次之后不再提示。
         安装包已内置 ffmpeg，视频合并、转码、字幕嵌入开箱可用。
       </div>
@@ -536,18 +551,18 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Transparency</div>
-        <h2 class="sec">技术说明</h2>
-        <p class="sub">说清楚哪些是别人的、哪些是自己的，方便你判断是否适合自己用。</p>
+        <h2 class="sec" data-i18n="tech.title">技术说明</h2>
+        <p class="sub" data-i18n="tech.sub">说清楚哪些是别人的、哪些是自己的，方便你判断是否适合自己用。</p>
       </div>
 
       <div class="tech">
         <div class="panel">
-          <h3>内核与许可证 <span class="tag">upstream</span></h3>
+          <h3 data-i18n-html="tech.kernel.t">内核与许可证 <span class="tag">upstream</span></h3>
           <ul class="plain">
-            <li><code>yt-dlp</code> — MIT License，负责链接解析与流下载</li>
-            <li><code>ffmpeg</code> — 负责合并、转码、字幕嵌入</li>
+            <li data-i18n-html="tech.kernel.1"><code>yt-dlp</code> — MIT License，负责链接解析与流下载</li>
+            <li data-i18n-html="tech.kernel.2"><code>ffmpeg</code> — 负责合并、转码、字幕嵌入</li>
           </ul>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted-2)">
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted-2)" data-i18n-html="tech.kernel.note">
             第三方组件明细见仓库 <code style="font-family:var(--mono);font-size:12px">ATTRIBUTION.md</code>。
           </p>
         </div>
@@ -555,11 +570,11 @@
         <div class="panel">
           <h3>FreeDL 自行实现 <span class="tag">this project</span></h3>
           <ul class="plain">
-            <li>图形界面与本地服务（Python + 浏览器）</li>
-            <li>批量队列、并发调度、多线程直链下载器（支持断点续传）</li>
-            <li>智能线程：带宽探测 + 站点历史记录 + 线程效率反馈</li>
-            <li>类型自动识别、兼容优先策略、代理分流</li>
-            <li>找模型页、浏览器接管扩展、Windows 安装包</li>
+            <li data-i18n="tech.self.1">图形界面与本地服务（Python + 浏览器）</li>
+            <li data-i18n="tech.self.2">批量队列、并发调度、多线程直链下载器（支持断点续传）</li>
+            <li data-i18n="tech.self.3">智能线程：带宽探测 + 站点历史记录 + 线程效率反馈</li>
+            <li data-i18n="tech.self.4">类型自动识别、兼容优先策略、代理分流</li>
+            <li data-i18n="tech.self.5">找模型页、浏览器接管扩展、Windows 安装包</li>
           </ul>
         </div>
       </div>
@@ -567,10 +582,10 @@
       <div class="panel" style="margin-top:16px">
         <h3>数据存储 <span class="tag">local only</span></h3>
         <ul class="plain">
-          <li>SQLite 单文件，由 Python 标准库实现，全部保存在本机</li>
-          <li>无服务器、无遥测、无账号体系</li>
+          <li data-i18n="tech.data.1">SQLite 单文件，由 Python 标准库实现，全部保存在本机</li>
+          <li data-i18n="tech.data.2">无服务器、无遥测、无账号体系</li>
         </ul>
-        <div class="flow">浏览器 ← HTTP（127.0.0.1）→ 本地服务 → yt-dlp / ffmpeg → 磁盘</div>
+        <div class="flow" data-i18n="tech.flow">浏览器 ← HTTP（127.0.0.1）→ 本地服务 → yt-dlp / ffmpeg → 磁盘</div>
       </div>
     </div>
   </section>
@@ -580,38 +595,38 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">FAQ</div>
-        <h2 class="sec">常见问题</h2>
-        <p class="sub">多数问题来自网络环境与站点登录状态，先在「高级」里检查一下。</p>
+        <h2 class="sec" data-i18n="faq.title">常见问题</h2>
+        <p class="sub" data-i18n="faq.sub">多数问题来自网络环境与站点登录状态，先在「高级」里检查一下。</p>
       </div>
 
       <div class="faq">
         <details>
-          <summary>某个站点打不开、一直超时怎么办？</summary>
-          <div class="ans">多数是网络直连不通。在「高级 → 代理」填入你本机代理地址（例如 <code>http://127.0.0.1:7890</code>，端口以你自己的为准）后再试。</div>
+          <summary data-i18n="faq.1.q">某个站点打不开、一直超时怎么办？</summary>
+          <div class="ans" data-i18n-html="faq.1.a">多数是网络直连不通。在「高级 → 代理」填入你本机代理地址（例如 <code>http://127.0.0.1:7890</code>，端口以你自己的为准）后再试。</div>
         </details>
         <details>
-          <summary>代理默认是什么范围？</summary>
-          <div class="ans">默认「自动」：国内站点直连、国外走代理。可以改成全部走代理或全部直连，也可以用「额外直连站点」补充白名单。</div>
+          <summary data-i18n="faq.2.q">代理默认是什么范围？</summary>
+          <div class="ans" data-i18n-html="faq.2.a">默认「自动」：国内站点直连、国外走代理。可以改成全部走代理或全部直连，也可以用「额外直连站点」补充白名单。</div>
         </details>
         <details>
-          <summary>B 站拿不到 1080P 高码率？</summary>
-          <div class="ans">这类清晰度需要登录。在「高级 → Cookie 来源」选择 <code>edge</code> 或 <code>chrome</code>，前提是那个浏览器已登录过对应站点。</div>
+          <summary data-i18n="faq.3.q">B 站拿不到 1080P 高码率？</summary>
+          <div class="ans" data-i18n-html="faq.3.a">这类清晰度需要登录。在「高级 → Cookie 来源」选择 <code>edge</code> 或 <code>chrome</code>，前提是那个浏览器已登录过对应站点。</div>
         </details>
         <details>
-          <summary>想要 4K / 8K？</summary>
-          <div class="ans">清晰度选「最高画质」，登录后由 yt-dlp 挑选该链接可用的最高档。注意部分 4K 只有 AV1 / VP9 编码，较旧的设备可能播放不了，这种情况建议选 1080p 并保持「兼容优先」。</div>
+          <summary data-i18n="faq.4.q">想要 4K / 8K？</summary>
+          <div class="ans" data-i18n-html="faq.4.a">清晰度选「最高画质」，登录后由 yt-dlp 挑选该链接可用的最高档。注意部分 4K 只有 AV1 / VP9 编码，较旧的设备可能播放不了，这种情况建议选 1080p 并保持「兼容优先」。</div>
         </details>
         <details>
-          <summary>下载失败了，怎么知道原因？</summary>
-          <div class="ans">点任务右侧的「日志」，最后几行就是内核真实报错，通常是站点改版或需要登录，可以先把内核升级到最新版再试。</div>
+          <summary data-i18n="faq.5.q">下载失败了，怎么知道原因？</summary>
+          <div class="ans" data-i18n-html="faq.5.a">点任务右侧的「日志」，最后几行就是内核真实报错，通常是站点改版或需要登录，可以先把内核升级到最新版再试。</div>
         </details>
         <details>
-          <summary>能装到 NAS 或手机上吗？</summary>
-          <div class="ans">界面服务只监听本机 <code>127.0.0.1</code>，手机不能直接访问（有意如此，避免局域网内被他人操作）。输出是标准 H.264 + AAC 的 MP4，把保存目录指向 NAS 共享目录后，Emby / Jellyfin 之类可以直接扫到。</div>
+          <summary data-i18n="faq.6.q">能装到 NAS 或手机上吗？</summary>
+          <div class="ans" data-i18n-html="faq.6.a">界面服务只监听本机 <code>127.0.0.1</code>，手机不能直接访问（有意如此，避免局域网内被他人操作）。输出是标准 H.264 + AAC 的 MP4，把保存目录指向 NAS 共享目录后，Emby / Jellyfin 之类可以直接扫到。</div>
         </details>
         <details>
-          <summary>想拷到另一台电脑用？</summary>
-          <div class="ans">安装包直接装即可；也可以把整个程序目录拷走，双击里面的启动脚本运行——便携版不写注册表、不改 PATH。换机后若原保存目录不存在，会自动回退到默认下载目录。</div>
+          <summary data-i18n="faq.7.q">想拷到另一台电脑用？</summary>
+          <div class="ans" data-i18n-html="faq.7.a">安装包直接装即可；也可以把整个程序目录拷走，双击里面的启动脚本运行——便携版不写注册表、不改 PATH。换机后若原保存目录不存在，会自动回退到默认下载目录。</div>
         </details>
       </div>
     </div>
@@ -622,25 +637,25 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">Roadmap</div>
-        <h2 class="sec">从 Public Beta 到正式版</h2>
+        <h2 class="sec" data-i18n="road.title">从 Public Beta 到正式版</h2>
       </div>
       <div class="road">
         <div class="panel">
-          <h3>公开测试阶段在做的事</h3>
+          <h3 data-i18n="road.a.t">公开测试阶段在做的事</h3>
           <ul>
-            <li><i>→</i>收集多站点、多网络环境下的下载反馈，迭代线程策略</li>
-            <li><i>→</i>完善多语言界面</li>
-            <li><i>→</i>打磨安装包与首次运行体验</li>
+            <li data-i18n-html="road.a.1"><i>→</i>收集多站点、多网络环境下的下载反馈，迭代线程策略</li>
+            <li data-i18n-html="road.a.2"><i>→</i>完善多语言界面</li>
+            <li data-i18n-html="road.a.3"><i>→</i>打磨安装包与首次运行体验</li>
           </ul>
         </div>
         <div class="panel">
-          <h3>转正式版的条件</h3>
+          <h3 data-i18n="road.b.t">转正式版的条件</h3>
           <ul>
-            <li><i>→</i>多语言界面完整可用</li>
-            <li><i>→</i>核心功能有稳定的验收记录</li>
-            <li><i>→</i>已知问题闭环</li>
+            <li data-i18n-html="road.b.1"><i>→</i>多语言界面完整可用</li>
+            <li data-i18n-html="road.b.2"><i>→</i>核心功能有稳定的验收记录</li>
+            <li data-i18n-html="road.b.3"><i>→</i>已知问题闭环</li>
           </ul>
-          <p style="margin:14px 0 0;font-size:12.8px;color:var(--muted-2)">
+          <p style="margin:14px 0 0;font-size:12.8px;color:var(--muted-2)" data-i18n="road.note">
             不设具体时间表，满足条件即转正式版。
           </p>
         </div>
@@ -672,17 +687,17 @@
         </span>
         <div>
           <b>FreeDL</b>
-          <span>免费开源下载器 · v1.0.5 · Public Beta</span>
+          <span data-i18n="foot.tagline">免费开源下载器 · v1.0.5 · Public Beta</span>
         </div>
       </div>
       <div class="foot-links">
         <a href="https://github.com/a740022938/freedl" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/a740022938/freedl/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/a740022938/freedl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-        <a href="https://github.com/a740022938/freedl/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener">第三方组件致谢</a>
+        <a href="https://github.com/a740022938/freedl/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+        <a href="https://github.com/a740022938/freedl/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a>
+        <a href="https://github.com/a740022938/freedl/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener" data-i18n="foot.attribution">第三方组件致谢</a>
       </div>
     </div>
-    <p class="foot-note">
+    <p class="foot-note" data-i18n-html="foot.note">
       基于 <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener" style="color:var(--accent)">yt-dlp</a>
       与 <a href="https://ffmpeg.org/" target="_blank" rel="noopener" style="color:var(--accent)">ffmpeg</a> 构建。
       本项目与其上游作者无从属关系，仅遵循各自的许可条款使用。
@@ -716,6 +731,193 @@
     sync();
   });
 })();
+</script>
+<script>
+(function () {
+  var EN = {
+    "nav.features": "Features",
+    "nav.why": "Why FreeDL",
+    "nav.start": "Get started",
+    "nav.tech": "How it works",
+    "nav.faq": "FAQ",
+    "nav.road": "Roadmap",
+    "nav.download": "Download",
+
+    "hero.title": "A free, open-source downloader",
+    "hero.lead": "Built on the <strong>yt-dlp + ffmpeg</strong> core, with its own interface and feature layer. No activation code, no online licence check. Currently in public beta.",
+    "hero.cta.download": "⬇ Download installer",
+    "hero.cta.repo": "GitHub repository",
+    "hero.cta.more": "See features →",
+    "hero.proof.kernel": "Core",
+    "hero.proof.license": "Licence",
+    "hero.proof.version": "Version",
+
+    "status.stage": "Release stage",
+    "status.version": "Current version",
+    "status.install": "Install",
+    "status.install.value": "Windows installer",
+    "status.data": "Data",
+    "status.data.value": "Kept on this machine",
+    "status.beta.note": "The Public Beta label means feedback is still being collected and details are still being polished. It is usable day to day; we do not claim it is final yet.",
+
+    "cap.title": "Filling the gap the command line leaves",
+    "cap.sub": "yt-dlp handles parsing and downloading. FreeDL handles scheduling, the interface, and the details that otherwise mean tweaking parameters.",
+    "cap.1.t": "Batch queue + concurrency",
+    "cap.1.d": "Paste several links at once; 2 concurrent by default (1–8). Closing the page does not stop background tasks.",
+    "cap.2.t": "Adaptive threading",
+    "cap.2.d": "Measures your line speed first, then estimates thread count from this host's history. Manual override available.",
+    "cap.3.t": "Video and audio merge",
+    "cap.3.d": "Video and audio are downloaded separately and merged into MP4. H.264 / AAC preferred when available for wider playback support.",
+    "cap.4.t": "Browser hand-off (optional)",
+    "cap.4.d": "Edge / Chrome extension: send a link from the context menu, or take over browser downloads on demand.",
+
+    "feat.title": "Feature list",
+    "feat.sub": "Implemented in the current version. Actual behaviour depends on the target site.",
+    "feat.1.t": "Multi-threaded fragments",
+    "feat.1.d": "Video streams default to 8 concurrent fragments (1–16); direct file links support 8 parallel connections",
+    "feat.2.t": "Automatic type detection",
+    "feat.2.d": "Video, audio or plain file — mixed links can be pasted together, no sorting first",
+    "feat.3.t": "Audio only",
+    "feat.3.d": "MP3 / M4A / FLAC / WAV / OPUS",
+    "feat.4.t": "Subtitle embedding",
+    "feat.4.d": "Download and embed subtitles, language selectable",
+    "feat.5.t": "Cover art + metadata",
+    "feat.5.d": "Written into the file; some players display the cover",
+    "feat.6.t": "Playlists",
+    "feat.6.d": "Numbered naming, subfolder created automatically",
+    "feat.7.t": "Cookie login",
+    "feat.7.d": "Reuse cookies from a logged-in browser for content that requires sign-in",
+    "feat.8.t": "Proxy / rate limit",
+    "feat.8.d": "HTTP and SOCKS5 proxy; direct for domestic hosts, proxy for overseas ones",
+    "feat.9.t": "Resume",
+    "feat.9.d": "Interrupted downloads continue when re-run",
+    "feat.10.t": "After-completion actions",
+    "feat.10.d": "Windows notification; optional shutdown or sleep when all tasks finish",
+    "feat.11.t": "Preview",
+    "feat.11.d": "Check title, duration, uploader and available qualities before downloading",
+    "feat.12.t": "History",
+    "feat.12.d": "Last 300 entries; open the containing folder",
+    "feat.13.t": "Model search",
+    "feat.13.d": "Search HuggingFace / ModelScope repositories, filter by quantisation, merge GGUF shards",
+    "feat.14.t": "Core update",
+    "feat.14.d": "The button compares against the latest release and replaces yt-dlp.exe",
+
+    "why.title": "What FreeDL is trying to solve",
+    "why.q1.t": "<em>Q1</em>Why not just use yt-dlp from the command line?",
+    "why.q1.p": "You can. yt-dlp is powerful on its own — subtitles, cookies and resume are all supported. But most of it means reading docs and assembling arguments. FreeDL turns those into a UI and sensible defaults, and adds what the CLI lacks: a task queue, concurrency scheduling, automatic type detection and browser hand-off.",
+    "why.q2.t": "<em>Q2</em>How is it sustained?",
+    "why.q2.p": "No fees, no activation codes, no online licence checks. The code is open and readable, and everything runs locally. Records and settings live in a single SQLite file on this machine — no server, no account system.",
+
+    "start.title": "Get started in three steps",
+    "start.1.t": "Download the installer",
+    "start.1.d": "Grab <code style=\"font-family:var(--mono);font-size:12.4px\">FreeDL-Setup-1.0.5.exe</code> from GitHub Releases (about 55 MB).",
+    "start.2.t": "Install",
+    "start.2.d": "Click through the wizard; a shortcut appears on the desktop. Installs under your user folder — no administrator rights required.",
+    "start.3.t": "Run",
+    "start.3.d": "Open the local page, paste links, pick a quality, start.",
+    "start.note": "<b>If Windows SmartScreen appears on first run</b>, choose “More info → Run anyway” — normal for a build without a code-signing certificate; it will not prompt again after installing. ffmpeg is bundled, so merging, transcoding and subtitle embedding work out of the box.",
+
+    "tech.title": "How it works",
+    "tech.sub": "Spelling out what comes from upstream and what is built here, so you can judge whether it fits your needs.",
+    "tech.kernel.t": "Core and licences <span class=\"tag\">upstream</span>",
+    "tech.kernel.1": "<code>yt-dlp</code> — MIT License; link parsing and stream download",
+    "tech.kernel.2": "<code>ffmpeg</code> — merging, transcoding, subtitle embedding",
+    "tech.kernel.note": "Third-party details are listed in <code style=\"font-family:var(--mono);font-size:12px\">ATTRIBUTION.md</code> in the repository.",
+    "tech.self.1": "Interface and local service (Python + browser)",
+    "tech.self.2": "Batch queue, concurrency scheduling, multi-threaded direct-file downloader (with resume)",
+    "tech.self.3": "Adaptive threading: bandwidth probing + per-host history + thread-efficiency feedback",
+    "tech.self.4": "Automatic type detection, compatibility-first strategy, proxy routing",
+    "tech.self.5": "Model search, browser extension, Windows installer",
+    "tech.data.1": "A single SQLite file, implemented with the Python standard library, kept entirely on this machine",
+    "tech.data.2": "No server, no telemetry, no account system",
+    "tech.flow": "Browser ← HTTP (127.0.0.1) → local service → yt-dlp / ffmpeg → disk",
+
+    "faq.title": "FAQ",
+    "faq.sub": "Most issues come from network conditions or a site's sign-in state — check “Advanced” first.",
+    "faq.1.q": "A site will not open or keeps timing out — what now?",
+    "faq.1.a": "Usually the connection cannot reach it directly. Enter your local proxy address under “Advanced → Proxy” (for example <code>http://127.0.0.1:7890</code>, using your own port) and try again.",
+    "faq.2.q": "What does the proxy setting cover by default?",
+    "faq.2.a": "Default is “automatic”: domestic sites go direct, overseas sites use the proxy. You can switch to always-proxy or always-direct, or extend the direct list with “extra direct hosts”.",
+    "faq.3.q": "Bilibili will not give me 1080P high bitrate?",
+    "faq.3.a": "Those qualities require sign-in. Under “Advanced → Cookie source” pick <code>edge</code> or <code>chrome</code> — that browser must already be logged in to the site.",
+    "faq.4.q": "I want 4K / 8K.",
+    "faq.4.a": "Pick “best quality”; once signed in, yt-dlp selects the highest available for that link. Note that some 4K is AV1 / VP9 only and may not play on older devices — in that case choose 1080p and keep “compatibility first” on.",
+    "faq.5.q": "A download failed — how do I see why?",
+    "faq.5.a": "Open the “log” on the right of the task; the last few lines are the core's real error. Usually a site change or a sign-in requirement — try updating the core first.",
+    "faq.6.q": "Can it run on a NAS or a phone?",
+    "faq.6.a": "The service listens only on <code>127.0.0.1</code>, so a phone cannot reach it (deliberate — it keeps others on the local network from operating it). Output is standard H.264 + AAC MP4; point the save folder at a NAS share and Emby / Jellyfin will pick it up.",
+    "faq.7.q": "Can I copy it to another computer?",
+    "faq.7.a": "Installing is enough, or copy the whole program folder and run the launcher inside — it writes no registry entries and does not touch PATH. If the old save folder is missing on the new machine, it falls back to the default download folder.",
+
+    "road.title": "From public beta to stable",
+    "road.a.t": "What the beta phase is doing",
+    "road.a.1": "<i>→</i>Collecting feedback across sites and network conditions, iterating the threading strategy",
+    "road.a.2": "<i>→</i>Completing the multilingual interface",
+    "road.a.3": "<i>→</i>Polishing the installer and first-run experience",
+    "road.b.t": "Conditions for stable",
+    "road.b.1": "<i>→</i>Multilingual interface complete and usable",
+    "road.b.2": "<i>→</i>Stable acceptance record for core features",
+    "road.b.3": "<i>→</i>Known issues closed",
+    "road.note": "No fixed timetable — stable once the conditions are met.",
+
+    "foot.tagline": "Free, open-source downloader · v1.0.5 · Public Beta",
+    "foot.releases": "Releases",
+    "foot.license": "MIT License",
+    "foot.attribution": "Third-party notices",
+    "foot.note": "Built on <a href=\"https://github.com/yt-dlp/yt-dlp\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">yt-dlp</a> and <a href=\"https://ffmpeg.org/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">ffmpeg</a>. Not affiliated with either upstream project; used under their respective licence terms."
+  };
+
+  var ZH_TITLE = "FreeDL · 免费开源的下载器";
+  var EN_TITLE = "FreeDL — a free, open-source downloader";
+  var ZH_DESC = "FreeDL 是基于 yt-dlp + ffmpeg 内核的免费开源下载器，界面与功能自行搭建，支持批量队列、智能线程与浏览器接管。";
+  var EN_DESC = "FreeDL is a free, open-source downloader built on a yt-dlp + ffmpeg core, with its own interface, batch queue, adaptive threading and browser hand-off.";
+
+  var KEY = "freedl-lang";
+
+  function apply(lang) {
+    var en = lang === "en";
+    document.documentElement.lang = en ? "en" : "zh-CN";
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.dataset.zh === undefined) el.dataset.zh = el.textContent;
+      var v = EN[el.dataset.i18n];
+      el.textContent = (en && v !== undefined) ? v : el.dataset.zh;
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      if (el.dataset.zhHtml === undefined) el.dataset.zhHtml = el.innerHTML;
+      var v = EN[el.dataset.i18nHtml];
+      el.innerHTML = (en && v !== undefined) ? v : el.dataset.zhHtml;
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("is-active", b.dataset.lang === lang);
+    });
+
+    document.title = en ? EN_TITLE : ZH_TITLE;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", en ? EN_DESC : ZH_DESC);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute("content", en ? EN_DESC : ZH_DESC);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute("content", en ? EN_TITLE : ZH_TITLE);
+
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.lang); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) {
+    var nav = (navigator.language || "zh").toLowerCase();
+    saved = nav.indexOf("zh") === 0 ? "zh" : "en";
+  }
+  apply(saved);
+})();
+
 </script>
 </body>
 </html>
