@@ -155,36 +155,18 @@
   }
   .proof strong{display:block;font-size:13.5px;color:var(--text);font-weight:600;word-break:break-all}
 
-  /* 界面示意图（纯 CSS） */
-  .mock{
-    border-radius:var(--radius);border:1px solid var(--line-strong);
-    background:linear-gradient(180deg,rgba(12,24,42,.96),rgba(7,14,26,.96));
+  /* 界面截图 */
+  .shot{
+    margin:0;border-radius:var(--radius);border:1px solid var(--line-strong);
+    background:rgba(7,14,26,.9);overflow:hidden;
     box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04);
-    overflow:hidden;
   }
-  [data-theme="light"] .mock{background:linear-gradient(180deg,#ffffff,#f3f7fd);box-shadow:0 20px 50px rgba(13,26,43,.12)}
-  .mock-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
-  .dot{width:9px;height:9px;border-radius:50%;background:rgba(108,160,240,.28)}
-  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-  .mock-title{margin-left:8px;font-family:var(--mono);font-size:11px;color:var(--muted-2)}
-  .mock-body{padding:16px}
-  .mock-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .chip{
-    font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:6px;
-    border:1px solid var(--line);color:var(--muted);background:rgba(108,160,240,.06);
+  [data-theme="light"] .shot{background:#fff;box-shadow:0 20px 50px rgba(13,26,43,.12)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    color:var(--muted-2);padding:9px 13px;border-top:1px solid var(--line);
   }
-  .chip.on{color:var(--accent-2);border-color:rgba(127,245,255,.34);background:rgba(127,245,255,.08)}
-  .task{
-    padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-    background:rgba(108,160,240,.045);margin-bottom:9px;
-  }
-  .task-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:7px}
-  .task-top b{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .task-top span{font-family:var(--mono);font-size:11px;color:var(--accent-2)}
-  .bar{height:5px;border-radius:99px;background:rgba(108,160,240,.16);overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-  .task.done .bar i{background:linear-gradient(90deg,#2fa96f,var(--ok))}
-  .mock-foot{display:flex;gap:8px;margin-top:14px}
 
   /* 状态条 */
   .strip{
@@ -286,6 +268,28 @@
   .road li:last-child{border-bottom:0}
   .road li i{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:12px;flex:none}
 
+  /* 常见问题 */
+  .faq{display:grid;gap:9px}
+  .faq details{
+    border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    overflow:hidden;
+  }
+  .faq details[open]{border-color:var(--line-strong)}
+  .faq summary{
+    cursor:pointer;padding:14px 16px;font-size:14px;font-weight:600;
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{
+    content:"+";font-family:var(--mono);color:var(--accent);flex:none;
+  }
+  .faq details[open] summary::before{content:"−"}
+  .faq .ans{padding:0 16px 15px 32px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .faq .ans code{
+    font-family:var(--mono);font-size:12.2px;padding:1px 5px;border-radius:4px;
+    background:rgba(108,160,240,.10);color:var(--accent-2);
+  }
+
   /* 页脚 */
   footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:24px}
   .foot-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
@@ -333,6 +337,7 @@
       <a href="#why">为什么选它</a>
       <a href="#start">快速开始</a>
       <a href="#tech">技术说明</a>
+      <a href="#faq">常见问题</a>
       <a href="#roadmap">路线图</a>
     </nav>
     <div class="nav-right">
@@ -370,36 +375,10 @@
         </div>
       </div>
 
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="mock-title">FreeDL · 本地界面</span>
-        </div>
-        <div class="mock-body">
-          <div class="mock-row">
-            <span class="chip on">✨ 自动</span>
-            <span class="chip">分片 auto</span>
-            <span class="chip">兼容优先</span>
-          </div>
-          <div class="task">
-            <div class="task-top"><b>视频流 + 音轨 → 合并 MP4</b><span>72%</span></div>
-            <div class="bar"><i style="width:72%"></i></div>
-          </div>
-          <div class="task">
-            <div class="task-top"><b>直链文件 · 8 连接</b><span>41%</span></div>
-            <div class="bar"><i style="width:41%"></i></div>
-          </div>
-          <div class="task done">
-            <div class="task-top"><b>字幕嵌入 · 简体中文</b><span>完成</span></div>
-            <div class="bar"><i style="width:100%"></i></div>
-          </div>
-          <div class="mock-foot">
-            <span class="chip">并发 2</span>
-            <span class="chip">线程 8</span>
-            <span class="chip">保存到本地</span>
-          </div>
-        </div>
-      </div>
+      <figure class="shot">
+        <img src="assets/shot.png" alt="FreeDL 界面截图：粘贴链接、选择模式与清晰度、任务队列与实时进度" width="1180" height="540" loading="lazy">
+        <figcaption>界面实拍 · 批量任务与实时进度</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -573,6 +552,48 @@
           <li>无服务器、无遥测、无账号体系</li>
         </ul>
         <div class="flow">浏览器 ← HTTP（127.0.0.1）→ 本地服务 → yt-dlp / ffmpeg → 磁盘</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2 class="sec">常见问题</h2>
+        <p class="sub">多数问题来自网络环境与站点登录状态，先在「高级」里检查一下。</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>某个站点打不开、一直超时怎么办？</summary>
+          <div class="ans">多数是网络直连不通。在「高级 → 代理」填入你本机代理地址（例如 <code>http://127.0.0.1:7890</code>，端口以你自己的为准）后再试。</div>
+        </details>
+        <details>
+          <summary>代理默认是什么范围？</summary>
+          <div class="ans">默认「自动」：国内站点直连、国外走代理。可以改成全部走代理或全部直连，也可以用「额外直连站点」补充白名单。</div>
+        </details>
+        <details>
+          <summary>B 站拿不到 1080P 高码率？</summary>
+          <div class="ans">这类清晰度需要登录。在「高级 → Cookie 来源」选择 <code>edge</code> 或 <code>chrome</code>，前提是那个浏览器已登录过对应站点。</div>
+        </details>
+        <details>
+          <summary>想要 4K / 8K？</summary>
+          <div class="ans">清晰度选「最高画质」，登录后由 yt-dlp 挑选该链接可用的最高档。注意部分 4K 只有 AV1 / VP9 编码，较旧的设备可能播放不了，这种情况建议选 1080p 并保持「兼容优先」。</div>
+        </details>
+        <details>
+          <summary>下载失败了，怎么知道原因？</summary>
+          <div class="ans">点任务右侧的「日志」，最后几行就是内核真实报错，通常是站点改版或需要登录，可以先把内核升级到最新版再试。</div>
+        </details>
+        <details>
+          <summary>能装到 NAS 或手机上吗？</summary>
+          <div class="ans">界面服务只监听本机 <code>127.0.0.1</code>，手机不能直接访问（有意如此，避免局域网内被他人操作）。输出是标准 H.264 + AAC 的 MP4，把保存目录指向 NAS 共享目录后，Emby / Jellyfin 之类可以直接扫到。</div>
+        </details>
+        <details>
+          <summary>想拷到另一台电脑用？</summary>
+          <div class="ans">安装包直接装即可；也可以把整个程序目录拷走，双击里面的启动脚本运行——便携版不写注册表、不改 PATH。换机后若原保存目录不存在，会自动回退到默认下载目录。</div>
+        </details>
       </div>
     </div>
   </section>
