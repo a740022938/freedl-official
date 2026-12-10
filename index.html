@@ -8,6 +8,10 @@
 <meta property="og:title" content="FreeDL · 免费开源的下载器">
 <meta property="og:description" content="基于 yt-dlp + ffmpeg 内核，界面与功能自行搭建。无需激活码，不联网验证。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://xlxai740022938.cc.cd/freedl-official/">
+<meta property="og:image" content="https://xlxai740022938.cc.cd/freedl-official/assets/shot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xlxai740022938.cc.cd/freedl-official/">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo.svg">
 <style>
@@ -397,15 +401,15 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/a740022938/freedl/releases/download/v1.0.9/FreeDL-Setup-1.0.9.exe" data-i18n="hero.cta.download">⬇ 下载安装包</a>
+          <a class="btn btn-primary" href="https://github.com/a740022938/freedl/releases/latest" data-rel-href="dl" data-i18n="hero.cta.download">⬇ 下载安装包</a>
           <a class="btn" href="https://github.com/a740022938/freedl" target="_blank" rel="noopener" data-i18n="hero.cta.repo">GitHub 仓库</a>
           <a class="btn" href="#features" data-i18n="hero.cta.more">查看功能 →</a>
         </div>
 
         <div class="proof">
-          <div><span data-i18n="hero.proof.kernel">内核</span><strong>yt-dlp 2026.12.06</strong></div>
-          <div><span data-i18n="hero.proof.license">许可证</span><strong>MIT</strong></div>
-          <div><span data-i18n="hero.proof.version">版本</span><strong>v1.0.9 · Beta</strong></div>
+          <div><span data-i18n="hero.proof.kernel">内核</span><strong data-expand>yt-dlp {{kernel}}</strong></div>
+          <div><span data-i18n="hero.proof.license">许可证</span><strong data-i18n="hero.proof.license.value">本项目 MIT</strong></div>
+          <div><span data-i18n="hero.proof.version">版本</span><strong data-expand>v{{ver}} · Beta</strong></div>
         </div>
       </div>
 
@@ -421,12 +425,13 @@
     <div class="wrap">
       <div class="strip">
         <div><span data-i18n="status.stage">发布阶段</span><strong class="g">Public Beta</strong></div>
-        <div><span data-i18n="status.version">当前版本</span><strong>v1.0.9</strong></div>
-        <div><span data-i18n="status.install">安装方式</span><strong data-i18n="status.install.value">Windows 安装包</strong></div>
+        <div><span data-i18n="status.version">当前版本</span><strong data-expand>v{{ver}}</strong></div>
+        <div><span data-i18n="status.install">安装方式</span><strong data-i18n="status.install.value">安装包 / 便携版</strong></div>
         <div><span data-i18n="status.data">数据</span><strong data-i18n="status.data.value">全部保存在本地</strong></div>
       </div>
       <p style="font-size:12.8px;color:var(--muted-2);margin:12px 2px 0;line-height:1.7" data-i18n-html="status.beta.note">
         标注 Public Beta，是因为仍在持续收集反馈、打磨细节。功能可以日常使用，但暂不宣称已经定型。
+        遇到问题或有建议，欢迎到 <a href="{{issues}}" target="_blank" rel="noopener" style="color:var(--accent)">GitHub Issues</a> 反馈。
       </p>
     </div>
   </section>
@@ -527,8 +532,8 @@
 
       <div class="steps">
         <div class="step">
-          <h3 data-i18n="start.1.t">下载安装包</h3>
-          <p data-i18n-html="start.1.d">从 GitHub Releases 取 <code style="font-family:var(--mono);font-size:12.4px">FreeDL-Setup-1.0.9.exe</code>（约 77 MB）。</p>
+          <h3 data-i18n="start.1.t">下载</h3>
+          <p data-i18n-html="start.1.d">从 GitHub Releases 取 <a href="{{dl}}" style="color:var(--accent)"><code style="font-family:var(--mono);font-size:12.4px">{{setup}}</code></a>（约 {{size}}）；也可选 <a href="{{pdl}}" style="color:var(--accent)">便携版 {{portable}}</a>（约 {{psize}}），解压即用。</p>
         </div>
         <div class="step">
           <h3 data-i18n="start.2.t">安装</h3>
@@ -541,7 +546,7 @@
       </div>
 
       <div class="note" data-i18n-html="start.note">
-        <b>首次运行若弹「Windows 已保护你的电脑」</b>，点「更多信息 → 仍要运行」——这是未购买代码签名证书的正常现象，安装一次之后不再提示。
+        <b>首次运行若弹「Windows 已保护你的电脑」</b>，点「更多信息 → 仍要运行」——这是未购买代码签名证书的正常现象，每个新版本首次运行可能提示一次。
         安装包已内置 ffmpeg，视频合并、转码、字幕嵌入开箱可用。
       </div>
     </div>
@@ -561,10 +566,10 @@
           <h3 data-i18n-html="tech.kernel.t">内核与许可证 <span class="tag">upstream</span></h3>
           <ul class="plain">
             <li data-i18n-html="tech.kernel.1"><code>yt-dlp</code> — MIT License，负责链接解析与流下载</li>
-            <li data-i18n-html="tech.kernel.2"><code>ffmpeg</code> — 负责合并、转码、字幕嵌入</li>
+            <li data-i18n-html="tech.kernel.2"><code>ffmpeg</code> — GPL v3（gyan.dev essentials 构建），负责合并、转码、字幕嵌入</li>
           </ul>
           <p style="margin:14px 0 0;font-size:13px;color:var(--muted-2)" data-i18n-html="tech.kernel.note">
-            第三方组件明细见仓库 <code style="font-family:var(--mono);font-size:12px">ATTRIBUTION.md</code>。
+            第三方组件明细与许可证说明见仓库 <code style="font-family:var(--mono);font-size:12px">ATTRIBUTION.md</code>；GPL 只约束 <code>ffmpeg.exe</code> / <code>ffprobe.exe</code> 本身，不传染 FreeDL 代码。
           </p>
         </div>
 
@@ -645,14 +650,14 @@
           <h3 data-i18n="road.a.t">公开测试阶段在做的事</h3>
           <ul>
             <li data-i18n-html="road.a.1"><i>→</i>收集多站点、多网络环境下的下载反馈，迭代线程策略</li>
-            <li data-i18n-html="road.a.2"><i>→</i>完善多语言界面</li>
+            <li data-i18n-html="road.a.2"><i>→</i>完善多语言界面（指程序界面，本站已中英双语）</li>
             <li data-i18n-html="road.a.3"><i>→</i>打磨安装包与首次运行体验</li>
           </ul>
         </div>
         <div class="panel">
           <h3 data-i18n="road.b.t">转正式版的条件</h3>
           <ul>
-            <li data-i18n-html="road.b.1"><i>→</i>多语言界面完整可用</li>
+            <li data-i18n-html="road.b.1"><i>→</i>程序界面多语言完整可用</li>
             <li data-i18n-html="road.b.2"><i>→</i>核心功能有稳定的验收记录</li>
             <li data-i18n-html="road.b.3"><i>→</i>已知问题闭环</li>
           </ul>
@@ -688,12 +693,13 @@
         </span>
         <div>
           <b>FreeDL</b>
-          <span data-i18n="foot.tagline">免费开源下载器 · v1.0.9 · Public Beta</span>
+          <span data-i18n="foot.tagline">免费开源下载器 · v{{ver}} · Public Beta</span>
         </div>
       </div>
       <div class="foot-links">
         <a href="https://github.com/a740022938/freedl" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/a740022938/freedl/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+        <a href="{{issues}}" target="_blank" rel="noopener" data-rel-href="issues" data-i18n="foot.issues">问题反馈</a>
         <a href="https://github.com/a740022938/freedl/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a>
         <a href="https://github.com/a740022938/freedl/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener" data-i18n="foot.attribution">第三方组件致谢</a>
       </div>
@@ -735,6 +741,38 @@
 </script>
 <script>
 (function () {
+
+  /* ── 发版只需改这里 ───────────────────────────────────────────
+     版本号 / 体积 / 文件名 / 下载链接全部由 REL 生成。
+     中文文案与 EN 词典里用 {{key}} 占位，apply() 统一展开；
+     带 data-expand 的元素展开 textContent，带 data-rel-href 的
+     元素把 href 换成 expand(REL[属性值])。
+     下次发版：改 REL 里的值即可，不用再逐处找版本号。          */
+  var REL = {
+    ver: "1.0.9",
+    tag: "v1.0.9",
+    setup: "FreeDL-Setup-1.0.9.exe",
+    portable: "FreeDL-portable-1.0.9.zip",
+    size: "77 MB",
+    psize: "128 MB",
+    kernel: "2026.12.06",
+    dl: "https://github.com/a740022938/freedl/releases/download/{{tag}}/{{setup}}",
+    pdl: "https://github.com/a740022938/freedl/releases/download/{{tag}}/{{portable}}",
+    issues: "https://github.com/a740022938/freedl/issues"
+  };
+
+  function expand(s) {
+    var out = String(s), prev;
+    for (var i = 0; i < 5; i++) {
+      prev = out;
+      out = out.replace(/\{\{(\w+)\}\}/g, function (m, k) {
+        return REL[k] !== undefined ? REL[k] : m;
+      });
+      if (out === prev) break;
+    }
+    return out;
+  }
+
   var EN = {
     "nav.features": "Features",
     "nav.why": "Why FreeDL",
@@ -745,21 +783,22 @@
     "nav.download": "Download",
 
     "hero.title": "A free, open-source downloader",
-    "hero.lead": "Built on the <strong>yt-dlp + ffmpeg</strong> core, with its own interface and feature layer. No activation code, no online licence check. Currently in public beta.",
+    "hero.lead": "Built on the <strong>yt-dlp + ffmpeg</strong> core, with its own interface and feature layer. No activation code, no online license check. Currently in public beta.",
     "hero.cta.download": "⬇ Download installer",
     "hero.cta.repo": "GitHub repository",
     "hero.cta.more": "See features →",
     "hero.proof.kernel": "Core",
-    "hero.proof.license": "Licence",
+    "hero.proof.license": "License",
+    "hero.proof.license.value": "MIT (this project)",
     "hero.proof.version": "Version",
 
     "status.stage": "Release stage",
     "status.version": "Current version",
     "status.install": "Install",
-    "status.install.value": "Windows installer",
+    "status.install.value": "Installer / Portable",
     "status.data": "Data",
     "status.data.value": "Kept on this machine",
-    "status.beta.note": "The Public Beta label means feedback is still being collected and details are still being polished. It is usable day to day; we do not claim it is final yet.",
+    "status.beta.note": "The Public Beta label means feedback is still being collected and details are still being polished. It is usable day to day; we do not claim it is final yet. Questions or suggestions? Reach us via <a href=\"{{issues}}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">GitHub Issues</a>.",
 
     "cap.title": "Filling the gap the command line leaves",
     "cap.sub": "yt-dlp handles parsing and downloading. FreeDL handles scheduling, the interface, and the details that otherwise mean tweaking parameters.",
@@ -809,23 +848,23 @@
     "why.q1.t": "<em>Q1</em>Why not just use yt-dlp from the command line?",
     "why.q1.p": "You can. yt-dlp is powerful on its own — subtitles, cookies and resume are all supported. But most of it means reading docs and assembling arguments. FreeDL turns those into a UI and sensible defaults, and adds what the CLI lacks: a task queue, concurrency scheduling, automatic type detection and browser hand-off.",
     "why.q2.t": "<em>Q2</em>How is it sustained?",
-    "why.q2.p": "No fees, no activation codes, no online licence checks. The code is open and readable, and everything runs locally. Records and settings live in a single SQLite file on this machine — no server, no account system.",
+    "why.q2.p": "No fees, no activation codes, no online license checks. The code is open and readable, and everything runs locally. Records and settings live in a single SQLite file on this machine — no server, no account system.",
 
     "start.title": "Get started in three steps",
-    "start.1.t": "Download the installer",
-    "start.1.d": "Grab <code style=\"font-family:var(--mono);font-size:12.4px\">FreeDL-Setup-1.0.9.exe</code> from GitHub Releases (about 77 MB).",
+    "start.1.t": "Download",
+    "start.1.d": "Grab <a href=\"{{dl}}\" style=\"color:var(--accent)\"><code style=\"font-family:var(--mono);font-size:12.4px\">{{setup}}</code></a> from GitHub Releases (about {{size}}), or take the <a href=\"{{pdl}}\" style=\"color:var(--accent)\">portable build {{portable}}</a> (about {{psize}}) — unzip and run.",
     "start.2.t": "Install",
     "start.2.d": "Click through the wizard; a shortcut appears on the desktop. Installs under your user folder — no administrator rights required.",
     "start.3.t": "Run",
     "start.3.d": "Open the local page, paste links, pick a quality, start.",
-    "start.note": "<b>If Windows SmartScreen appears on first run</b>, choose “More info → Run anyway” — normal for a build without a code-signing certificate; it will not prompt again after installing. ffmpeg is bundled, so merging, transcoding and subtitle embedding work out of the box.",
+    "start.note": "<b>If Windows SmartScreen appears on first run</b>, choose “More info → Run anyway” — normal for a build without a code-signing certificate; each new version may prompt once on first run. ffmpeg is bundled, so merging, transcoding and subtitle embedding work out of the box.",
 
     "tech.title": "How it works",
     "tech.sub": "Spelling out what comes from upstream and what is built here, so you can judge whether it fits your needs.",
-    "tech.kernel.t": "Core and licences <span class=\"tag\">upstream</span>",
+    "tech.kernel.t": "Core and licenses <span class=\"tag\">upstream</span>",
     "tech.kernel.1": "<code>yt-dlp</code> — MIT License; link parsing and stream download",
-    "tech.kernel.2": "<code>ffmpeg</code> — merging, transcoding, subtitle embedding",
-    "tech.kernel.note": "Third-party details are listed in <code style=\"font-family:var(--mono);font-size:12px\">ATTRIBUTION.md</code> in the repository.",
+    "tech.kernel.2": "<code>ffmpeg</code> — GPL v3 (gyan.dev essentials build); merging, transcoding, subtitle embedding",
+    "tech.kernel.note": "Third-party details and license notes are in <code style=\"font-family:var(--mono);font-size:12px\">ATTRIBUTION.md</code>; GPL applies only to <code>ffmpeg.exe</code> / <code>ffprobe.exe</code> themselves and does not affect FreeDL code.",
     "tech.self.1": "Interface and local service (Python + browser)",
     "tech.self.2": "Batch queue, concurrency scheduling, multi-threaded direct-file downloader (with resume)",
     "tech.self.3": "Adaptive threading: bandwidth probing + per-host history + thread-efficiency feedback",
@@ -855,19 +894,20 @@
     "road.title": "From public beta to stable",
     "road.a.t": "What the beta phase is doing",
     "road.a.1": "<i>→</i>Collecting feedback across sites and network conditions, iterating the threading strategy",
-    "road.a.2": "<i>→</i>Completing the multilingual interface",
+    "road.a.2": "<i>→</i>Completing the multilingual interface (app UI; this site is already bilingual)",
     "road.a.3": "<i>→</i>Polishing the installer and first-run experience",
     "road.b.t": "Conditions for stable",
-    "road.b.1": "<i>→</i>Multilingual interface complete and usable",
+    "road.b.1": "<i>→</i>Program interface fully available in multiple languages",
     "road.b.2": "<i>→</i>Stable acceptance record for core features",
     "road.b.3": "<i>→</i>Known issues closed",
     "road.note": "No fixed timetable — stable once the conditions are met.",
 
-    "foot.tagline": "Free, open-source downloader · v1.0.9 · Public Beta",
+    "foot.tagline": "Free, open-source downloader · v{{ver}} · Public Beta",
     "foot.releases": "Releases",
-    "foot.license": "MIT License",
+    "foot.issues": "Issues",
+    "foot.license": "Project license (MIT)",
     "foot.attribution": "Third-party notices",
-    "foot.note": "Built on <a href=\"https://github.com/yt-dlp/yt-dlp\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">yt-dlp</a> and <a href=\"https://ffmpeg.org/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">ffmpeg</a>. Not affiliated with either upstream project; used under their respective licence terms."
+    "foot.note": "Built on <a href=\"https://github.com/yt-dlp/yt-dlp\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">yt-dlp</a> and <a href=\"https://ffmpeg.org/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">ffmpeg</a>. Not affiliated with either upstream project; used under their respective license terms."
   };
 
   var ZH_TITLE = "FreeDL · 免费开源的下载器";
@@ -881,16 +921,24 @@
     var en = lang === "en";
     document.documentElement.lang = en ? "en" : "zh-CN";
 
+    document.querySelectorAll("[data-expand]").forEach(function (el) {
+      el.textContent = expand(el.textContent);
+    });
+    document.querySelectorAll("[data-rel-href]").forEach(function (el) {
+      var v = REL[el.dataset.relHref];
+      if (v !== undefined) el.setAttribute("href", expand(v));
+    });
+
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       if (el.dataset.zh === undefined) el.dataset.zh = el.textContent;
       var v = EN[el.dataset.i18n];
-      el.textContent = (en && v !== undefined) ? v : el.dataset.zh;
+      el.textContent = expand((en && v !== undefined) ? v : el.dataset.zh);
     });
 
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       if (el.dataset.zhHtml === undefined) el.dataset.zhHtml = el.innerHTML;
       var v = EN[el.dataset.i18nHtml];
-      el.innerHTML = (en && v !== undefined) ? v : el.dataset.zhHtml;
+      el.innerHTML = expand((en && v !== undefined) ? v : el.dataset.zhHtml);
     });
 
     document.querySelectorAll(".lang-btn").forEach(function (b) {
